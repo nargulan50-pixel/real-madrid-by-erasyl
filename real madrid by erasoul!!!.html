@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REAL MADRID LEGACY | Made by Erasyl</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@300;400;600;800&display=swap');
+         :root {
+            --madrid-white: #ffffff;
+            --madrid-blue: #00529f;
+            --madrid-gold: #f1c40f;
+            --bg: #f0f2f5;
+            --text: #1c1c1c;
+        }
+        
+        .dark-mode {
+            --bg: #0a0a0c;
+            --text: #ffffff;
+            --madrid-blue: #1a73e8;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            transition: 0.3s ease;
+        }
+        
+        .cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        
+        .hero-madrid {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 5px solid var(--madrid-gold);
+        }
+        
+        .stats-card {
+            background: var(--madrid-blue);
+            color: white;
+            border-left: 4px solid var(--madrid-gold);
+        }
+        
+        .match-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 82, 159, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .dark-mode .match-card {
+            background: rgba(30, 30, 35, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .match-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--madrid-gold);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background: var(--madrid-gold);
+            border: 3px solid var(--madrid-blue);
+            border-radius: 50%;
+        }
+        
+        .ucl-badge {
+            background: linear-gradient(45deg, #f1c40f, #d4af37);
+            color: #000;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#00529f] text-white px-6 py-4 flex items-center justify-between shadow-2xl">
+        <div class="flex items-center space-x-3">
+            <i class="fas fa-crown text-2xl text-[#f1c40f]"></i>
+            <span class="text-2xl font-bold tracking-tighter cinzel">REAL <span class="text-[#f1c40f]">MADRID</span></span>
+        </div>
+
+        <div class="flex items-center space-x-6">
+            <button onclick="toggleTheme()" class="hover:text-[#f1c40f] transition text-xl"><i id="themeIcon" class="fas fa-moon"></i></button>
+            <div class="hidden md:block text-right border-l pl-6 border-white/20">
+                <p class="text-[10px] uppercase tracking-widest opacity-70">Club Historian</p>
+                <p class="text-sm font-bold text-[#f1c40f]">ERASYL</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-madrid h-[70vh] flex flex-col items-center justify-center text-center text-white px-4">
+        <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Crest" class="w-32 mb-6 drop-shadow-2xl">
+        <h1 class="text-5xl md:text-8xl font-black cinzel mb-4">HALA MADRID</h1>
+        <p class="text-xl md:text-2xl max-w-3xl opacity-90 font-light tracking-wide italic">The Greatest Club in Football History. Documented by Erasyl.</p>
+        <div class="mt-10 flex space-x-6">
+            <a href="#history" class="bg-[#f1c40f] text-black px-10 py-4 rounded-full font-bold hover:scale-105 transition uppercase text-sm shadow-xl">The History</a>
+            <a href="#trophies" class="bg-white/10 backdrop-blur-md border border-white/30 px-10 py-4 rounded-full font-bold hover:bg-white hover:text-black transition uppercase text-sm">Match Records</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-3 gap-16">
+
+        <!-- History Timeline -->
+        <section id="history" class="lg:col-span-2">
+            <h2 class="text-4xl font-black mb-12 cinzel border-b-4 border-[#00529f] inline-block pb-2">
+                The Royal Chronicles
+            </h2>
+
+            <div class="relative border-l-4 border-[#00529f]/20 ml-4 pl-10 space-y-16">
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <span class="text-[#00529f] dark:text-[#f1c40f] font-black text-2xl cinzel">1902</span>
+                    <h3 class="text-2xl font-bold mt-1">Foundation</h3>
+                    <p class="opacity-80 mt-2 leading-relaxed">Madrid Football Club was officially founded on March 6th. In 1920, King Alfonso XIII granted the club the title "Real" (Royal).</p>
+                </div>
+
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <span class="text-[#00529f] dark:text-[#f1c40f] font-black text-2xl cinzel">1950s</span>
+                    <h3 class="text-2xl font-bold mt-1">The Di Stéfano Era</h3>
+                    <p class="opacity-80 mt-2 leading-relaxed">Led by Alfredo Di Stéfano and Puskás, Real Madrid won the first five consecutive European Cups (1956-1960), a feat never repeated.</p>
+                </div>
+
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <span class="text-[#00529f] dark:text-[#f1c40f] font-black text-2xl cinzel">2000s</span>
+                    <h3 class="text-2xl font-bold mt-1">The Galácticos</h3>
+                    <p class="opacity-80 mt-2 leading-relaxed">Florentino Pérez assembled a team of superstars: Zidane, Ronaldo, Beckham, and Figo, bringing global glamour to the Bernabéu.</p>
+                </div>
+
+                <div class="relative">
+                    <div class="timeline-dot"></div>
+                    <span class="text-[#00529f] dark:text-[#f1c40f] font-black text-2xl cinzel">2014-2024</span>
+                    <h3 class="text-2xl font-bold mt-1">The Modern Dynasty</h3>
+                    <p class="opacity-80 mt-2 leading-relaxed">From "La Décima" in 2014 to the historic Three-Peat under Zidane, and the 15th title in 2024. Total dominance of Europe.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sidebar Match Scores -->
+        <aside class="space-y-12">
+            <section id="trophies">
+                <h2 class="text-3xl font-black mb-8 cinzel">Legendary Results</h2>
+                <div class="space-y-6">
+                    <!-- Match 1 -->
+                    <div class="match-card p-6 rounded-2xl shadow-lg cursor-pointer" onclick="openThoughtModal('2024 UCL Final: Dortmund vs Real Madrid')">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="ucl-badge">UCL FINAL 2024</span>
+                            <i class="fas fa-trophy text-[#f1c40f]"></i>
+                        </div>
+                        <div class="flex justify-between font-bold text-lg">
+                            <span>DORTMUND</span>
+                            <span>0</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-lg text-[#00529f] dark:text-[#f1c40f]">
+                            <span>REAL MADRID</span>
+                            <span>2</span>
+                        </div>
+                    </div>
+
+                    <!-- Match 2 -->
+                    <div class="match-card p-6 rounded-2xl shadow-lg cursor-pointer" onclick="openThoughtModal('2017 UCL Final: Juventus vs Real Madrid')">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="ucl-badge">UCL FINAL 2017</span>
+                            <i class="fas fa-trophy text-[#f1c40f]"></i>
+                        </div>
+                        <div class="flex justify-between font-bold text-lg">
+                            <span>JUVENTUS</span>
+                            <span>1</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-lg text-[#00529f] dark:text-[#f1c40f]">
+                            <span>REAL MADRID</span>
+                            <span>4</span>
+                        </div>
+                    </div>
+
+                    <!-- Match 3 -->
+                    <div class="match-card p-6 rounded-2xl shadow-lg cursor-pointer" onclick="openThoughtModal('El Clásico: Real Madrid vs Barcelona 2024')">
+                        <div class="flex justify-between items-center mb-3 text-xs font-bold opacity-50">LALIGA 2024</div>
+                        <div class="flex justify-between font-bold text-lg text-[#00529f] dark:text-[#f1c40f]">
+                            <span>REAL MADRID</span>
+                            <span>3</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-lg">
+                            <span>BARCELONA</span>
+                            <span>2</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Erasyl's Analysis -->
+            <section class="stats-card p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+                <i class="fas fa-quote-left absolute top-4 right-4 text-white/10 text-6xl"></i>
+                <h3 class="cinzel text-xl mb-4 font-bold border-b border-white/20 pb-2">Erasyl's Analysis</h3>
+                <p class="italic text-sm leading-relaxed opacity-90">
+                    "Real Madrid is not just a club; it's a religion of winning. While others play for trophies, Madrid plays for its destiny. From Di Stéfano to Vinícius Jr, the white shirt demands perfection."
+                </p>
+                <p class="mt-4 text-[10px] uppercase font-bold tracking-widest text-[#f1c40f]">Typed by Erasyl • 2024-2026</p>
+            </section>
+        </aside>
+    </main>
+
+    <!-- Analysis Modal -->
+    <div id="thoughtModal" class="fixed inset-0 z-[100] hidden bg-black/90 flex items-center justify-center p-6 backdrop-blur-md">
+        <div class="bg-white dark:bg-zinc-900 w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border-t-8 border-[#f1c40f]">
+            <div class="p-8">
+                <h2 id="modalTitle" class="text-3xl font-black cinzel mb-2">Match Report</h2>
+                <p class="text-sm opacity-60 mb-8 italic">Add your expert tactical notes to the Madrid history books.</p>
+
+                <textarea id="thoughtArea" class="w-full h-64 p-6 rounded-2xl bg-gray-100 dark:bg-zinc-800 border-none outline-none focus:ring-4 focus:ring-[#00529f]/30 transition text-lg" placeholder="Describe the Madridismo spirit in this match..."></textarea>
+
+                <div class="mt-8 flex justify-end items-center space-x-6">
+                    <button onclick="closeModal()" class="font-bold opacity-50 hover:opacity-100 transition">Discard</button>
+                    <button onclick="saveThought()" class="bg-[#00529f] text-white px-10 py-3 rounded-xl font-bold hover:bg-[#f1c40f] hover:text-black transition shadow-lg">Save Record</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#002d5a] text-white py-16 px-6 text-center border-t-8 border-[#f1c40f]">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="cinzel text-3xl mb-4 tracking-tighter">EST. 1902</h2>
+            <p class="text-lg font-bold text-[#f1c40f] mb-8 uppercase tracking-[0.3em]">MADE BY ERASYL</p>
+            <div class="flex justify-center space-x-8 text-2xl mb-8">
+                <i class="fab fa-facebook hover:text-[#f1c40f] cursor-pointer"></i>
+                <i class="fab fa-instagram hover:text-[#f1c40f] cursor-pointer"></i>
+                <i class="fab fa-twitter hover:text-[#f1c40f] cursor-pointer"></i>
+            </div>
+            <p class="text-[10px] opacity-40 uppercase tracking-widest">© 2024-2026 Real Madrid Fan Project • All Rights Reserved by Erasyl</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentMatchId = "";
+        const thoughtsData = JSON.parse(localStorage.getItem('madrid_legacy_thoughts') || '{}');
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.getElementById('themeIcon');
+            icon.className = document.body.classList.contains('dark-mode') ? "fas fa-sun" : "fas fa-moon";
+        }
+
+        function openThoughtModal(matchTitle) {
+            currentMatchId = matchTitle;
+            document.getElementById('modalTitle').innerText = matchTitle;
+            document.getElementById('thoughtArea').value = thoughtsData[matchTitle] || "";
+            document.getElementById('thoughtModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('thoughtModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function saveThought() {
+            const text = document.getElementById('thoughtArea').value;
+            thoughtsData[currentMatchId] = text;
+            localStorage.setItem('madrid_legacy_thoughts', JSON.stringify(thoughtsData));
+
+            const btn = document.querySelector('button[onclick="saveThought()"]');
+            btn.innerText = "RECORDED";
+            btn.classList.add('bg-green-600');
+            setTimeout(() => {
+                btn.innerText = "Save Record";
+                btn.classList.remove('bg-green-600');
+                closeModal();
+            }, 1000);
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('thoughtModal');
+            if (event.target == modal) closeModal();
+        }
+    </script>
+</body>
+
+</html>
